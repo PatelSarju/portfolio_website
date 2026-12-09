@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patel Sarju | Machine Learning Engineer</title>
+<meta name="description" content="Portfolio of Patel Sarju, Machine Learning Engineer focused on Machine Learning, Deep Learning, NLP, and Computer Vision.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Design tokens ===== */
+:root{--bg:#070B1A;--bg2:#0D1428;--blue:#3b82f6;--violet:#8b5cf6;--cyan:#22d3ee;--text:#eef2ff;--muted:#9aa8c7;
+--glass:rgba(20,30,60,.55);--line:rgba(120,150,255,.18);--r:18px;--nav:68px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:var(--nav)}
+body{background:var(--bg);color:var(--text);font:400 1rem/1.7 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:'Space Grotesk',sans-serif;line-height:1.15}
+a{color:inherit;text-decoration:none}
+img,svg,canvas{max-width:100%}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+#bg{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+.wrap{width:min(1160px,92%);margin:auto}
+section{padding:96px 0}
+.eyebrow{color:var(--cyan);font:600 .8rem 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase}
+.title{font-size:clamp(1.9rem,4vw,2.6rem);margin:.4rem 0 2.2rem}
+.grad{background:linear-gradient(90deg,var(--blue),var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;backdrop-filter:blur(10px);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);border-color:rgba(34,211,238,.5);box-shadow:0 10px 40px -15px rgba(59,130,246,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.4rem;border-radius:12px;font:600 .95rem 'Space Grotesk';border:1px solid var(--line);color:var(--text);background:transparent;cursor:pointer;transition:.3s}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--violet));border:0;box-shadow:0 0 24px -4px rgba(59,130,246,.7)}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan);box-shadow:0 0 24px -6px var(--cyan)}
+.tag{display:inline-block;font-size:.76rem;padding:.2rem .65rem;border-radius:99px;border:1px solid var(--line);color:#bcd0ff;background:rgba(59,130,246,.1);margin:.15rem .2rem .15rem 0}
+/* ===== Loader ===== */
+#loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;transition:opacity .5s,visibility .5s}
+#loader.done{opacity:0;visibility:hidden}
+#loader canvas{width:min(360px,82vw);height:auto}
+/* ===== Navbar ===== */
+header{position:sticky;top:0;z-index:50;height:var(--nav);background:rgba(7,11,26,.6);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.logo{font-size:1.5rem;font-weight:700}.logo span{color:var(--cyan)}
+.links{display:flex;gap:.3rem;list-style:none}
+.links a{display:block;position:relative;padding:.5rem .85rem;color:var(--muted);font-size:.93rem;transition:.25s}
+.links a:hover,.links a.active{color:var(--text)}
+.links a::after{content:"";position:absolute;left:25%;right:25%;bottom:2px;height:2px;border-radius:2px;background:var(--cyan);box-shadow:0 0 10px var(--cyan);transform:scaleX(0);transition:.3s}
+.links a.active::after{transform:scaleX(1)}
+.burger{display:none;width:46px;height:46px;background:none;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.burger i{display:block;width:20px;height:2px;margin:5px auto;background:var(--text);transition:.3s}
+.burger[aria-expanded=true] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] i:nth-child(2){opacity:0}
+.burger[aria-expanded=true] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* ===== Hero ===== */
+#home{min-height:calc(100vh - var(--nav));display:flex;align-items:center;padding:40px 0}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:2rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6.5vw,4.6rem);margin:.3rem 0}
+.role{font:600 clamp(1.2rem,2.6vw,1.6rem) 'Space Grotesk';color:#c7d2fe}
+.typed{font:600 clamp(1.1rem,2.4vw,1.45rem) 'Space Grotesk';color:var(--cyan);min-height:2.2rem;margin:.4rem 0 1rem;overflow-wrap:anywhere}
+.cursor{display:inline-block;width:2px;height:1.1em;background:var(--cyan);margin-left:3px;vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.intro{color:var(--muted);max-width:540px;margin-bottom:1.8rem}
+.btns{display:flex;flex-wrap:wrap;gap:.8rem}
+#brain{position:relative;width:100%;aspect-ratio:1/1;max-height:600px}
+#brain canvas{position:absolute;inset:0;width:100%;height:100%}
+/* ===== About bento ===== */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.bento h3{font-size:1.05rem;margin-bottom:.6rem;color:var(--cyan)}
+.b-intro{grid-column:span 2}.b-photo{grid-row:span 2;padding:.7rem}
+.b-edu{grid-column:span 2}.b-int{grid-column:span 2}
+.b-photo img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid rgba(34,211,238,.45);box-shadow:0 0 36px -8px var(--blue)}
+.bento ul{list-style:none;color:var(--muted)}.bento li{padding:.1rem 0}.bento b{color:var(--text);font-weight:600}
+/* ===== Skills ===== */
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.skills h3{margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{display:flex;align-items:center;gap:.5rem;padding:.4rem .8rem .4rem .45rem;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-size:.9rem;transition:.25s}
+.chip:hover{border-color:var(--cyan);transform:translateY(-2px)}
+.chip i{font:700 .72rem 'Space Grotesk';font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,var(--blue),var(--violet))}
+/* ===== Projects ===== */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.filters button{min-height:42px;padding:.4rem 1.1rem;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 .9rem Inter;cursor:pointer;transition:.25s}
+.filters button:hover,.filters button.on{color:#fff;border-color:var(--cyan);background:rgba(34,211,238,.12)}
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+.proj{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.proj.hide{display:none}
+.art{background:linear-gradient(160deg,#0f1a3a,#0a1024);border-bottom:1px solid var(--line);aspect-ratio:16/8}
+.art svg{width:100%;height:100%;display:block}
+.pb{padding:1.3rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.pb h3{font-size:1.25rem}.pb p{color:var(--muted);font-size:.93rem}
+.metric{align-self:flex-start;font:600 .85rem 'Space Grotesk';color:var(--cyan);border:1px solid rgba(34,211,238,.4);border-radius:10px;padding:.2rem .7rem}
+.pa{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:auto;padding-top:.6rem}
+.pa .btn{min-height:42px;padding:.45rem 1.1rem;font-size:.88rem}
+.flow{stroke-dasharray:6 6;animation:dash 2s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
+.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{50%{opacity:.35}}
+/* ===== Modal ===== */
+.modal{position:fixed;inset:0;z-index:90;background:rgba(3,6,16,.8);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:1rem}
+.modal.open{display:flex}
+.dlg{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:1.8rem;animation:pop .3s}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.dlg h3{font-size:1.5rem;margin-bottom:.6rem;padding-right:2.5rem}.dlg ul{margin:.6rem 0 1rem 1.2rem;color:var(--muted)}
+.x{position:absolute;top:.8rem;right:.8rem;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--text);font-size:1.4rem;cursor:pointer}
+.dlg .art{border-radius:12px;border:1px solid var(--line);margin-bottom:1rem}
+/* ===== Timeline / Education ===== */
+.tl{position:relative;padding-left:2rem;display:grid;gap:1.2rem}
+.tl::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--violet))}
+.tl .card{position:relative}
+.tl .card::before{content:"";position:absolute;left:calc(-2rem + 1px);top:1.7rem;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--cyan);box-shadow:0 0 12px var(--cyan)}
+.meta{color:var(--cyan);font:500 .88rem 'Space Grotesk';margin:.2rem 0 .6rem}
+.edu{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.edu .card{border-top:2px solid var(--violet)}
+.edu .cgpa{font:700 1.6rem 'Space Grotesk';margin-top:.6rem}
+/* ===== Contact ===== */
+.contact{display:grid;grid-template-columns:1.2fr 1fr;gap:1.2rem}
+form{display:grid;gap:1rem}
+label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:.3rem}
+input,textarea{width:100%;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--line);background:rgba(7,11,26,.7);color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.err{color:#fda4af;font-size:.82rem;min-height:1.1em}
+#status{font-size:.9rem;color:var(--muted)}
+.ci{display:grid;gap:1.2rem;align-content:start}.ci h3{font-size:1rem;color:var(--cyan)}.ci a{overflow-wrap:anywhere}.ci a:hover{color:var(--cyan)}
+.soc{display:flex;gap:.7rem;flex-wrap:wrap}
+/* ===== Footer ===== */
+footer{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg),var(--bg2));padding:48px 0 28px}
+.fg{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2rem}
+.fg p{color:var(--muted);font-size:.92rem}
+.fl{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;list-style:none;color:var(--muted)}.fl a:hover{color:var(--cyan)}
+.copy{margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+/* ===== Scroll reveal ===== */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s;transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+.no-js .rv{opacity:1;transform:none}.no-js #loader{display:none}
+/* ===== Responsive ===== */
+@media(max-width:960px){
+.hero{grid-template-columns:1fr;text-align:center}.hero p.intro{margin-inline:auto}.btns{justify-content:center}
+#brain{max-width:460px;margin:auto;order:-1}
+.bento{grid-template-columns:repeat(2,1fr)}.b-photo{grid-row:auto;grid-column:span 2;max-width:340px;justify-self:center}
+.skills,.edu,.contact{grid-template-columns:1fr}.skills{grid-template-columns:1fr}}
+@media(max-width:820px){
+.burger{display:block}
+.links{position:absolute;top:var(--nav);left:0;right:0;flex-direction:column;background:rgba(7,11,26,.96);border-bottom:1px solid var(--line);padding:0 4%;max-height:0;overflow:hidden;opacity:0;transition:max-height .4s,opacity .3s,padding .3s}
+.links.open{max-height:calc(100vh - var(--nav));padding:.6rem 4% 1rem;opacity:1;overflow-y:auto}
+.links a{padding:.9rem .5rem}.nav>.btn{display:none}}
+@media(max-width:700px){section{padding:68px 0}.projects,.bento{grid-template-columns:1fr}.b-intro,.b-edu,.b-int,.b-photo{grid-column:auto}.btns .btn{flex:1 1 100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body class="no-js">
+<noscript><style>#loader{display:none}.rv{opacity:1!important;transform:none!important}</style></noscript>
+<script>document.body.classList.remove('no-js');</script>
+
+<div id="loader" aria-hidden="true"><canvas id="lc" width="440" height="280"></canvas></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<header>
+ <div class="wrap nav">
+  <a href="#home" class="logo" aria-label="Home">PS<span>.</span></a>
+  <ul class="links" id="links">
+   <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li>
+   <li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="btn pri" href="Patel_Sarju_Resume.pdf" download="Patel_Sarju_Resume.pdf">Download Resume</a>
+  <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="links"><i></i><i></i><i></i></button>
+ </div>
+</header>
+
+<main>
+<!-- HERO -->
+<section id="home"><div class="wrap hero">
+ <div>
+  <p class="eyebrow">Hello, I'm</p>
+  <h1 class="grad">Patel Sarju</h1>
+  <p class="role">Machine Learning Engineer</p>
+  <p class="typed" aria-live="off"><span id="typed">Machine Learning</span><span class="cursor" aria-hidden="true"></span></p>
+  <p class="intro">Computer Science &amp; Engineering graduate passionate about building intelligent solutions using Machine Learning, Deep Learning, Computer Vision, and Natural Language Processing. Focused on understanding algorithms and developing practical AI applications.</p>
+  <div class="btns">
+   <a class="btn pri" href="Patel_Sarju_Resume.pdf" download="Patel_Sarju_Resume.pdf">Download Resume</a>
+   <a class="btn" href="#contact">Contact Me</a>
+   <a class="btn" href="#projects">View My Projects</a>
+  </div>
+ </div>
+ <div id="brain" role="img" aria-label="Animated 3D neural-network brain"><canvas id="bc"></canvas></div>
+</div></section>
+
+<!-- ABOUT -->
+<section id="about"><div class="wrap">
+ <p class="eyebrow rv">About</p><h2 class="title rv">Understanding the <span class="grad">mechanics</span> behind the models</h2>
+ <div class="bento">
+  <div class="card b-intro rv"><h3>Introduction</h3><p style="color:var(--muted)">Computer Science &amp; Engineering graduate focused on Machine Learning, Deep Learning, Computer Vision, and NLP. I focus on understanding the mathematics and mechanics behind algorithms rather than treating models as black boxes.</p></div>
+  <div class="card b-photo rv" style="--d:.1s"><img src="profile-photo.jpg" width="1000" height="1000" alt="Portrait of Patel Sarju wearing glasses and a green hoodie" loading="lazy"></div>
+  <div class="card b-edu rv" style="--d:.15s"><h3>Education</h3><ul>
+   <li><b>Bachelor of Technology</b> — Computer Science &amp; Engineering<br>Bhagwan Mahavir University · 2023–2026 · CGPA 8.00</li>
+   <li style="margin-top:.6rem"><b>Diploma</b> — Computer Engineering<br>Bhagwan Mahavir University · July 2020 – March 2023 · CGPA 8.2</li></ul></div>
+  <div class="card rv" style="--d:.2s"><h3>Internships</h3><ul><li>Former AI Intern, Codec Technologies</li><li>Former ML Intern, CODTECH IT SOLUTIONS</li></ul></div>
+  <div class="card rv" style="--d:.25s"><h3>Location</h3><ul><li>Surat, Gujarat, India</li></ul></div>
+  <div class="card b-int rv" style="--d:.3s"><h3>Technical interests</h3><ul><li>End-to-end ML pipelines</li><li>Neural architectures</li><li>Model deployment</li></ul></div>
+ </div>
+</div></section>
+
+<!-- SKILLS -->
+<section id="skills"><div class="wrap">
+ <p class="eyebrow rv">Skills</p><h2 class="title rv">Technical <span class="grad">toolkit</span></h2>
+ <div class="skills" id="skillGrid"></div>
+</div></section>
+
+<!-- PROJECTS -->
+<section id="projects"><div class="wrap">
+ <p class="eyebrow rv">Projects</p><h2 class="title rv">Selected <span class="grad">work</span></h2>
+ <div class="filters rv" id="filters" role="group" aria-label="Project filters">
+  <button class="on" data-f="all">All Projects</button><button data-f="ml">Machine Learning</button><button data-f="dl">Deep Learning</button><button data-f="nlp">NLP</button><button data-f="cv">Computer Vision</button>
+ </div>
+ <div class="projects" id="projGrid"></div>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section id="experience"><div class="wrap">
+ <p class="eyebrow rv">Experience</p><h2 class="title rv">Internship <span class="grad">timeline</span></h2>
+ <div class="tl">
+  <article class="card rv"><h3>AI Intern</h3><p class="meta">Codec Technologies · May 2026 – June 2026</p>
+   <span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">NLP</span></article>
+  <article class="card rv" style="--d:.15s"><h3>ML Intern</h3><p class="meta">CODTECH IT SOLUTIONS · January 2026 – June 2026</p>
+   <span class="tag">Machine Learning</span><span class="tag">Deep Learning</span><span class="tag">NLP</span><span class="tag">Computer Vision</span></article>
+ </div>
+</div></section>
+
+<!-- EDUCATION -->
+<section id="education"><div class="wrap">
+ <p class="eyebrow rv">Education</p><h2 class="title rv">Academic <span class="grad">background</span></h2>
+ <div class="edu">
+  <article class="card rv"><h3>Bachelor of Technology</h3><p class="meta">Computer Science &amp; Engineering</p><p style="color:var(--muted)">Bhagwan Mahavir University<br>September 2023 – April 2026</p><p class="cgpa grad">CGPA: 8.00</p></article>
+  <article class="card rv" style="--d:.15s"><h3>Diploma</h3><p class="meta">Computer Engineering</p><p style="color:var(--muted)">Bhagwan Mahavir University<br>July 2020 – March 2023</p><p class="cgpa grad">CGPA: 8.2</p></article>
+ </div>
+</div></section>
+
+<!-- CONTACT -->
+<section id="contact"><div class="wrap">
+ <p class="eyebrow rv">Contact</p><h2 class="title rv">Let's <span class="grad">connect</span></h2>
+ <div class="contact">
+  <form class="card rv" id="cf" novalidate>
+   <div><label for="n">Name</label><input id="n" name="name" autocomplete="name" required><div class="err" data-e="n"></div></div>
+   <div><label for="e">Email</label><input id="e" type="email" name="email" autocomplete="email" required><div class="err" data-e="e"></div></div>
+   <div><label for="s">Subject</label><input id="s" name="subject" required><div class="err" data-e="s"></div></div>
+   <div><label for="m">Message</label><textarea id="m" name="message" rows="5" required></textarea><div class="err" data-e="m"></div></div>
+   <button class="btn pri" type="submit">Send Message</button>
+   <p id="status" role="status">Sending opens your email app with the message pre-filled (no server is configured, so nothing is sent automatically).</p>
+  </form>
+  <div class="card ci rv" style="--d:.15s">
+   <div><h3>Email</h3><a href="mailto:sarjupatel867@gmail.com">sarjupatel867@gmail.com</a></div>
+   <div><h3>Location</h3><p>Surat, Gujarat, India</p></div>
+   <div><h3>Social</h3><div class="soc">
+    <a class="btn" href="https://github.com/PatelSarju" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a class="btn" href="https://linkedin.com/in/sarju-patel-462ba3224/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+  </div>
+ </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="fg">
+  <div><a href="#home" class="logo">PS<span>.</span></a><p>Patel Sarju<br>Machine Learning Engineer</p></div>
+  <ul class="fl"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul class="fl"><li><a href="https://github.com/PatelSarju" target="_blank" rel="noopener noreferrer">GitHub</a></li><li><a href="https://linkedin.com/in/sarju-patel-462ba3224/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li></ul>
+ </div>
+ <p class="copy">© <span id="yr">2026</span> Patel Sarju. All rights reserved.</p>
+</div></footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="dlg" id="dlg"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ============ Helpers & data ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#yr').textContent=new Date().getFullYear();
+
+const SKILLS={'Programming Languages':['Python','SQL'],'Libraries':['Pandas','NumPy','Matplotlib','Seaborn','Scikit-learn'],'Tools':['VS Code','Jupyter Notebook','Google Colab','Git & GitHub','MS Office']};
+const ini=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2);
+$('#skillGrid').innerHTML=Object.entries(SKILLS).map(([k,v],i)=>`<div class="card rv" style="--d:${i*.1}s"><h3>${k}</h3><div class="chips">${v.map(s=>`<span class="chip"><i aria-hidden="true">${ini(s)}</i>${s}</span>`).join('')}</div></div>`).join('');
+
+/* Original illustrations (SVG) — representative artwork, not screenshots */
+const defs='<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>';
+const V=(b)=>`<svg viewBox="0 0 320 160" role="img" aria-hidden="true">${defs}${b}</svg>`;
+const box=(x,y,w,h,t,c='url(#g)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="${c}" opacity=".85"/><text x="${x+w/2}" y="${y+h/2+4}" fill="#fff" font-size="9" text-anchor="middle" font-family="Inter">${t}</text>`;
+const ART={
+ tr:V(`${box(30,22,90,24,'Multi-Head Attn')}${box(30,58,90,20,'Add &amp; Norm','#1e3a8a')}${box(30,90,90,24,'Feed Forward')}<text x="75" y="136" fill="#9aa8c7" font-size="9" text-anchor="middle">Encoder</text>
+ ${box(200,16,90,20,'Masked Attn')}${box(200,46,90,20,'Cross-Attn','#0891b2')}${box(200,76,90,20,'Add &amp; Norm','#1e3a8a')}${box(200,104,90,22,'Feed Forward')}<text x="245" y="144" fill="#9aa8c7" font-size="9" text-anchor="middle">Decoder</text>
+ <path class="flow" d="M120 68H160V56H200" stroke="#22d3ee" stroke-width="2" fill="none"/><circle class="pulse" cx="160" cy="62" r="4" fill="#22d3ee"/>`),
+ fr:V(`<circle cx="42" cy="56" r="22" fill="#22c55e" opacity=".85"/><circle cx="42" cy="112" r="22" fill="#7c4a2d" opacity=".9"/><text x="42" y="30" fill="#9aa8c7" font-size="8" text-anchor="middle">fresh</text><text x="42" y="146" fill="#9aa8c7" font-size="8" text-anchor="middle">rotten</text>
+ ${[[130,40],[130,84],[130,128]].map(p=>`<circle cx="${p[0]}" cy="${p[1]-8}" r="6" fill="#3b82f6"/>`).join('')}${[[190,30],[190,64],[190,98],[190,132]].map(p=>`<circle class="pulse" cx="${p[0]}" cy="${p[1]-6}" r="6" fill="#8b5cf6"/>`).join('')}
+ ${[32,76,120].flatMap(a=>[24,58,92,126].map(b=>`<line x1="130" y1="${a}" x2="190" y2="${b}" stroke="#4f6bd8" stroke-width=".6" opacity=".6"/>`)).join('')}
+ <circle cx="270" cy="52" r="14" fill="none" stroke="#22d3ee" stroke-width="2"/><circle cx="270" cy="108" r="14" fill="none" stroke="#f43f5e" stroke-width="2"/>
+ <path class="flow" d="M64 56H124M64 112H124M196 80H250" stroke="#22d3ee" stroke-width="1.5" fill="none"/>`),
+ cam:V(`<rect x="22" y="56" width="52" height="36" rx="8" fill="url(#g)"/><circle cx="48" cy="74" r="10" fill="#070B1A" stroke="#22d3ee" stroke-width="2"/>
+ <g stroke="#22d3ee" stroke-width="2" fill="none"><circle cx="190" cy="42" r="12"/><path d="M190 54V104M190 66L164 90M190 66L216 90M190 104L172 140M190 104L208 140"/></g>
+ ${[[190,42],[190,66],[164,90],[216,90],[190,104],[172,140],[208,140]].map(p=>`<circle class="pulse" cx="${p[0]}" cy="${p[1]}" r="4" fill="#8b5cf6"/>`).join('')}
+ <rect x="140" y="22" width="100" height="126" rx="6" fill="none" stroke="#3b82f6" stroke-dasharray="6 4" class="flow"/>
+ <path class="flow" d="M76 74H138" stroke="#22d3ee" stroke-width="1.5" fill="none"/>`),
+ med:V(`${[0,1,2,3,4].map(i=>`<rect x="${22+i*8}" y="${46+(i%2)*6}" width="46" height="12" rx="3" fill="#1e3a8a" opacity="${.9-i*.12}"/>`).join('')}<text x="52" y="132" fill="#9aa8c7" font-size="9" text-anchor="middle">tabular data</text>
+ ${[[130,60,100],[140,100,70],[160,80,130]].map((t,i)=>`<g transform="translate(${112+i*0},0)"></g>`).join('')}
+ <g stroke="#8b5cf6" stroke-width="2" fill="none"><path d="M142 90V74M142 74L126 58M142 74L158 58M126 58L118 44M126 58L134 44M158 58L150 44M158 58L166 44"/><path d="M192 90V74M192 74L176 58M192 74L208 58"/></g>
+ <circle cx="142" cy="92" r="5" fill="#22d3ee"/><circle cx="192" cy="92" r="5" fill="#22d3ee"/><text x="168" y="132" fill="#9aa8c7" font-size="9" text-anchor="middle">random forest</text>
+ <path class="flow" d="M76 70H112M222 76H252" stroke="#22d3ee" stroke-width="1.5" fill="none"/>
+ <circle cx="272" cy="58" r="12" fill="#22c55e" opacity=".85"/><circle cx="272" cy="98" r="12" fill="#f43f5e" opacity=".85"/><text x="272" y="78" fill="#9aa8c7" font-size="8" text-anchor="middle">benign / malignant</text>`)
+};
+const PROJECTS=[
+ {t:'Transformer Practical Test',cat:'dl nlp',art:'tr',d:'Custom TensorFlow Transformer implementation with an encoder-decoder architecture.',tech:['TensorFlow','Transformer','Multi-Head Attention','NLP'],
+  pts:['Custom TensorFlow Transformer implementation','Encoder-decoder architecture','Multi-head attention, masked attention and cross-attention','Summarization-related implementation'],link:['https://github.com/PatelSarju/transformer_practical_test','View on GitHub']},
+ {t:'Fresh vs Rotten Fruit Classifier',cat:'dl cv',art:'fr',d:'Keras-based image classifier that separates fresh fruit from rotten fruit.',tech:['Keras','Image Classification','Streamlit'],metric:'95% test accuracy',
+  pts:['Image classification using a Keras-based model','Fresh vs rotten fruit classification','Training notebook and Streamlit application','Test accuracy: 95%'],link:['https://github.com/PatelSarju/fresh_rotten_fruit_image_classifier','View on GitHub']},
+ {t:'Body Part Detection Using Webcam',cat:'cv',art:'cam',d:'Body part detection from a webcam feed using a computer vision module.',tech:['Computer Vision','Webcam'],
+  pts:['Body part detection using a webcam','Uses a computer vision module'],link:['https://drive.google.com/drive/u/0/folders/1INT0_uECi0S-Z5u_bLENVqdtaxVKNT3E','View on Google Drive']},
+ {t:'Breast Cancer Prediction App',cat:'ml',art:'med',d:'Random Forest classifier that predicts benign or malignant outcomes, served through Streamlit.',tech:['Python','Scikit-learn','Random Forest','Streamlit'],
+  pts:['Random Forest classifier built with Python and Scikit-learn','Predicts benign or malignant outcomes','Streamlit app interface'],link:['https://github.com/PatelSarju/Breast_cancer_prediction_app','View on GitHub']}
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+$('#projGrid').innerHTML=PROJECTS.map((p,i)=>`<article class="card proj rv" data-cat="${p.cat}" style="--d:${i*.12}s"><div class="art">${ART[p.art]}</div><div class="pb"><h3>${esc(p.t)}</h3><p>${p.d}</p>${p.metric?`<span class="metric">${p.metric}</span>`:''}<div>${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div><div class="pa"><button class="btn pri" data-i="${i}">View Details</button><a class="btn" href="${p.link[0]}" target="_blank" rel="noopener noreferrer">${p.link[1]}</a></div></div></article>`).join('');
+
+/* ============ Filters ============ */
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ $$('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+ $$('.proj').forEach(c=>{c.classList.toggle('hide',b.dataset.f!=='all'&&!c.dataset.cat.split(' ').includes(b.dataset.f));c.classList.add('in')});});
+
+/* ============ Modal ============ */
+const modal=$('#modal'),dlg=$('#dlg');let lastFocus;
+function openM(i){const p=PROJECTS[i];lastFocus=document.activeElement;
+ dlg.innerHTML=`<button class="x" aria-label="Close dialog">&times;</button><div class="art">${ART[p.art]}</div><h3 id="mt">${esc(p.t)}</h3><p style="color:var(--muted)">${p.d}</p><ul>${p.pts.map(x=>`<li>${x}</li>`).join('')}</ul><div>${p.tech.map(t=>`<span class="tag">${t}</span>`).join('')}</div><p style="margin-top:1rem"><a class="btn pri" href="${p.link[0]}" target="_blank" rel="noopener noreferrer">${p.link[1]}</a></p>`;
+ modal.classList.add('open');document.body.style.overflow='hidden';$('.x',dlg).focus();}
+function closeM(){modal.classList.remove('open');document.body.style.overflow='';lastFocus&&lastFocus.focus();}
+$('#projGrid').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');b&&openM(+b.dataset.i)});
+modal.addEventListener('click',e=>{if(e.target===modal||e.target.closest('.x'))closeM()});
+addEventListener('keydown',e=>{if(!modal.classList.contains('open'))return;
+ if(e.key==='Escape')closeM();
+ if(e.key==='Tab'){const f=$$('button,a[href]',dlg);const a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* ============ Mobile menu & active link ============ */
+const burger=$('#burger'),links=$('#links');
+burger.addEventListener('click',()=>{const o=links.classList.toggle('open');burger.setAttribute('aria-expanded',o)});
+links.addEventListener('click',e=>{if(e.target.closest('a')){links.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
+const spy=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const id=en.target.id==='education'?'experience':en.target.id;
+ $$('.links a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id))}}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section').forEach(s=>spy.observe(s));
+
+/* ============ Scroll reveal ============ */
+const rvo=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');rvo.unobserve(en.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>reduce?el.classList.add('in'):rvo.observe(el));
+
+/* ============ Typing animation ============ */
+(function(){const el=$('#typed'),W=['Machine Learning','Deep Learning','NLP'];
+ if(reduce){el.textContent=W[0];return}
+ let w=0,c=0,del=false;el.textContent='';
+ (function tick(){const s=W[w];
+  if(!del){c++;el.textContent=s.slice(0,c);if(c===s.length){del=true;return setTimeout(tick,1400)}return setTimeout(tick,95)}
+  c--;el.textContent=s.slice(0,c);if(c===0){del=false;w=(w+1)%W.length;return setTimeout(tick,350)}setTimeout(tick,50)})();})();
+
+/* ============ Contact form (mailto fallback) ============ */
+/* To use a real email service later, replace the mailto block in sendMessage() with a fetch() call. */
+(function(){const f=$('#cf'),st=$('#status');
+ const rules={n:v=>v.trim()?'':'Please enter your name.',e:v=>!v.trim()?'Please enter your email.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Please enter a valid email.',s:v=>v.trim()?'':'Please enter a subject.',m:v=>v.trim()?'':'Please enter a message.'};
+ function sendMessage(d){const body=`Name: ${d.n}\nEmail: ${d.e}\n\n${d.m}`;
+  location.href=`mailto:sarjupatel867@gmail.com?subject=${encodeURIComponent(d.s)}&body=${encodeURIComponent(body)}`;}
+ f.addEventListener('submit',e=>{e.preventDefault();let ok=true,d={};
+  Object.keys(rules).forEach(k=>{const i=$('#'+k),m=rules[k](i.value);d[k]=i.value;$(`[data-e=${k}]`).textContent=m;i.setAttribute('aria-invalid',!!m);if(m)ok=false});
+  if(!ok){st.textContent='Please fix the highlighted fields.';return}
+  sendMessage(d);st.textContent='Your email app should now open with the message ready. Press send there to deliver it.';});})();
+
+/* ============ Background particles ============ */
+(function(){const cv=$('#bg'),x=cv.getContext('2d');let w,h,P=[];
+ function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;const n=Math.min(70,Math.floor(w*h/22000));P=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,v:Math.random()>.5}))}
+ function draw(){x.clearRect(0,0,w,h);
+  const g=x.createRadialGradient(w*.8,h*.1,0,w*.8,h*.1,w*.6);g.addColorStop(0,'rgba(139,92,246,.12)');g.addColorStop(1,'transparent');x.fillStyle=g;x.fillRect(0,0,w,h);
+  const g2=x.createRadialGradient(w*.1,h*.8,0,w*.1,h*.8,w*.5);g2.addColorStop(0,'rgba(59,130,246,.10)');g2.addColorStop(1,'transparent');x.fillStyle=g2;x.fillRect(0,0,w,h);
+  P.forEach((p,i)=>{if(!reduce){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+   for(let j=i+1;j<P.length;j++){const q=P[j],d=Math.hypot(p.x-q.x,p.y-q.y);if(d<130){x.strokeStyle=`rgba(96,140,255,${.16*(1-d/130)})`;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+   x.fillStyle=p.v?'rgba(139,92,246,.7)':'rgba(34,211,238,.7)';x.shadowBlur=8;x.shadowColor=x.fillStyle;x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill();x.shadowBlur=0});
+  if(!reduce)requestAnimationFrame(draw)}
+ size();draw();addEventListener('resize',()=>{size();reduce&&draw()});})();
+
+/* ============ Hero brain: Three.js with Canvas fallback ============ */
+function brainPoints(n){ // brain-shaped cloud: cerebrum (two hemispheres + fissure + gyri), cerebellum, brainstem. Front = +Z
+ const pts=[];
+ while(pts.length<n){const k=Math.random();let X,Y,Z;
+  if(k<.80){ // cerebrum surface (mostly) + some interior
+   const u=Math.random()*2-1,t=Math.random()*6.2832,s=Math.sqrt(1-u*u),r=Math.random()<.78?.93+.07*Math.random():Math.cbrt(Math.random())*.9;
+   X=s*Math.cos(t)*r;Y=u*r;Z=s*Math.sin(t)*r;
+   if(Y<-.25)Y=-.25+(Y+.25)*.5;                 // flatter underside
+   const w=1+.07*Math.sin(X*13+Z*6)*Math.sin(Y*11+Z*8)+.04*Math.sin(Z*17+Y*9); // gyri wrinkles
+   const side=X<0?-1:1;
+   X=(Math.abs(X)*.78+.07)*side*w;Y=Y*.72*w;Z=Z*1.12*w; // fissure gap between hemispheres
+   if(Math.abs(X)<.11&&Y>.1)X=.11*side;          // deepen the longitudinal fissure
+  }else if(k<.95){ // cerebellum, back-bottom
+   const u=Math.random()*2-1,t=Math.random()*6.2832,s=Math.sqrt(1-u*u),w=1+.1*Math.sin(Y*30||u*30);
+   X=s*Math.cos(t)*.46;Y=-.6+u*.2*w;Z=-.72+s*Math.sin(t)*.36;
+  }else{ // brainstem
+   const t=Math.random()*6.2832;X=Math.cos(t)*.11;Z=-.22+Math.sin(t)*.11;Y=-.5-Math.random()*.55}
+  pts.push([X*2.5,Y*2.5,Z*2.5])}
+ return pts}
+(function(){const host=$('#brain'),cv=$('#bc');
+ function fallback2D(){const x=cv.getContext('2d'),pts=brainPoints(520);let a=0,tt=0;
+  function draw(){const w=cv.width=host.clientWidth,h=cv.height=host.clientHeight;x.clearRect(0,0,w,h);tt+=reduce?0:.01;a=-Math.PI/2+Math.sin(tt*.45)*.6;
+   const pr=pts.map(p=>{const c=Math.cos(a),s=Math.sin(a),X=p[0]*c+p[2]*s,Z=-p[0]*s+p[2]*c;const k=1/(1+Z*.12);return[w/2+X*k*w*.15,h/2-p[1]*k*w*.15,k]});
+   x.lineWidth=.6;for(let i=0;i<pr.length;i++)for(let j=i+1;j<pr.length;j++){const d=Math.hypot(pr[i][0]-pr[j][0],pr[i][1]-pr[j][1]);if(d<w*.05){x.strokeStyle=`rgba(34,211,238,${.35*(1-d/(w*.05))})`;x.beginPath();x.moveTo(pr[i][0],pr[i][1]);x.lineTo(pr[j][0],pr[j][1]);x.stroke()}}
+   pr.forEach(p=>{x.fillStyle='rgba(120,200,255,.9)';x.shadowBlur=10;x.shadowColor='#22d3ee';x.beginPath();x.arc(p[0],p[1],1.1*p[2]+.4,0,7);x.fill()});x.shadowBlur=0;
+   if(!reduce)requestAnimationFrame(draw)}
+  draw();addEventListener('resize',()=>reduce&&draw())}
+ if(typeof THREE==='undefined'){fallback2D();return}
+ try{
+  const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(45,1,.1,100);C.position.z=9;
+  const pts=brainPoints(560),pos=new Float32Array(pts.length*3),col=new Float32Array(pts.length*3);
+  const cA=new THREE.Color(0x22d3ee),cB=new THREE.Color(0x8b5cf6);
+  pts.forEach((p,i)=>{pos.set(p,i*3);const c=cA.clone().lerp(cB,Math.random()*.7);col.set([c.r,c.g,c.b],i*3)});
+  const G=new THREE.Group();S.add(G);
+  /* soft round glow texture so each point reads as a neuron cell body */
+  const tc=document.createElement('canvas');tc.width=tc.height=64;const tx=tc.getContext('2d'),gr=tx.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,255,255,.85)');gr.addColorStop(1,'rgba(255,255,255,0)');tx.fillStyle=gr;tx.fillRect(0,0,64,64);
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));pg.setAttribute('color',new THREE.BufferAttribute(col,3));
+  G.add(new THREE.Points(pg,new THREE.PointsMaterial({size:.2,map:new THREE.CanvasTexture(tc),vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})));
+  /* axons: each neuron links to its nearest neighbours */
+  const lp=[];for(let i=0;i<pts.length;i++){let c=0;for(let j=i+1;j<pts.length&&c<4;j++){const a=pts[i],b=pts[j];if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])<.55){lp.push(...a,...b);c++}}}
+  const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(lp,3));
+  G.add(new THREE.LineSegments(lg,new THREE.LineBasicMaterial({color:0x3b82f6,transparent:true,opacity:.35,blending:THREE.AdditiveBlending})));
+  G.rotation.y=-Math.PI/2;
+  function fit(){const w=host.clientWidth,h=host.clientHeight;R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()}
+  fit();addEventListener('resize',fit);
+  let t=0;function loop(){t+=.01;if(!reduce){G.rotation.y=-Math.PI/2+Math.sin(t*.45)*.6;G.rotation.x=.08+Math.sin(t*.3)*.06;const s=1+Math.sin(t*1.2)*.015;G.scale.set(s,s,s)}
+   R.render(S,C);if(!reduce)requestAnimationFrame(loop)}
+  loop();
+ }catch(err){console.warn('WebGL unavailable, using fallback',err);fallback2D()}
+})();
+
+/* ============ Loader: a brain built only from neurons that connect (short) ============ */
+(function(){const L=$('#loader'),cv=$('#lc'),x=cv.getContext('2d');
+ const done=()=>L.classList.add('done');
+ if(reduce){done();return}
+ /* Invisible masks: never drawn, only used to decide where neurons may sit */
+ const mask=new Path2D('M110 150 C95 100 130 55 185 45 C230 30 300 30 340 55 C385 80 392 130 365 160 C350 175 335 180 320 178 C312 195 285 205 262 192 L255 238 L232 238 L228 195 C190 200 150 190 135 175 C122 168 114 160 110 150 Z');
+ const gaps=['M140 120 C165 95 190 115 215 90','M200 70 C230 90 250 60 285 80','M300 100 C320 80 345 100 355 125','M170 150 C200 130 230 155 260 140','M255 125 C280 110 300 130 330 145','M150 80 C170 62 195 70 205 55'].map(d=>new Path2D(d));
+ x.lineWidth=9;const N=[];let guard=0;
+ while(N.length<170&&guard++<20000){const px=95+Math.random()*300,py=30+Math.random()*210;
+  if(x.isPointInPath(mask,px,py)&&!gaps.some(g=>x.isPointInStroke(g,px,py)))N.push([px,py])}
+ const E=[];for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){if(Math.hypot(N[i][0]-N[j][0],N[i][1]-N[j][1])<30)E.push([i,j,(N[i][0]-95)/300*.55+Math.random()*.35])}
+ const t0=performance.now(),T=1800;
+ (function f(now){const p=Math.min((now-t0)/T,1);x.clearRect(0,0,440,280);
+  x.lineWidth=.8;E.forEach(([i,j,d])=>{if(p>d){const a=Math.min(1,(p-d)*6);x.strokeStyle=`rgba(96,165,250,${.6*a})`;x.beginPath();x.moveTo(...N[i]);x.lineTo(...N[j]);x.stroke()}});
+  N.forEach((n,i)=>{if((n[0]-95)/300*.6<p){x.fillStyle=i%3?'#7dd3fc':'#a78bfa';x.shadowBlur=10;x.shadowColor='#22d3ee';x.beginPath();x.arc(n[0],n[1],2+Math.sin(now/180+i)*.5,0,7);x.fill()}});x.shadowBlur=0;
+  p<1?requestAnimationFrame(f):setTimeout(done,300)})(t0);
+ setTimeout(done,2800); /* safety */
+})();
+</script>
+</body>
+</html>
