@@ -1,7 +1,7 @@
 """Streamlit wrapper that displays the single-file portfolio (index.html).
 
 Keep these files together in the repository root:
-  app.py, requirements.txt, index.html, Patel_Sarju_Resume.pdf, profile-photo.jpg
+  app.py, requirements.txt, index.html, Patel_Sarju_Resume.pdf, profile-photo.png
 """
 import base64
 import pathlib
@@ -44,8 +44,8 @@ html = html.replace(
     f'href="data:application/pdf;base64,{b64("Patel_Sarju_Resume.pdf")}"',
 )
 html = html.replace(
-    'src="profile-photo.jpg"',
-    f'src="data:image/jpeg;base64,{b64("profile-photo.jpg")}"',
+    'src="profile-photo.png"',
+    f'src="data:image/jpeg;base64,{b64("profile-photo.png")}"',
 )
 
 # Change the height if you want the frame taller or shorter
