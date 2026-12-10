@@ -355,17 +355,21 @@ $$('.rv').forEach(el=>reduce?el.classList.add('in'):rvo.observe(el));
   if(!del){c++;el.textContent=s.slice(0,c);if(c===s.length){del=true;return setTimeout(tick,1400)}return setTimeout(tick,95)}
   c--;el.textContent=s.slice(0,c);if(c===0){del=false;w=(w+1)%W.length;return setTimeout(tick,350)}setTimeout(tick,50)})();})();
 
-/* ============ Contact form (mailto fallback) ============ */
-/* To use a real email service later, replace the mailto block in sendMessage() with a fetch() call. */
+/* ============ Contact form (Web3Forms) ============ */
 (function(){const f=$('#cf'),st=$('#status');
+ const ACCESS_KEY='013cbfa6-3884-4550-bef5-72dc8b76c900';
  const rules={n:v=>v.trim()?'':'Please enter your name.',e:v=>!v.trim()?'Please enter your email.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Please enter a valid email.',s:v=>v.trim()?'':'Please enter a subject.',m:v=>v.trim()?'':'Please enter a message.'};
- function sendMessage(d){const body=`Name: ${d.n}\nEmail: ${d.e}\n\n${d.m}`;
-  location.href=`mailto:sarjupatel867@gmail.com?subject=${encodeURIComponent(d.s)}&body=${encodeURIComponent(body)}`;}
- f.addEventListener('submit',e=>{e.preventDefault();let ok=true,d={};
+ async function sendMessage(d){
+  const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+   body:JSON.stringify({access_key:ACCESS_KEY,name:d.n,email:d.e,subject:d.s,message:d.m})});
+  return (await r.json()).success===true;}
+ function mailtoFallback(d){location.href=`mailto:sarjupatel867@gmail.com?subject=${encodeURIComponent(d.s)}&body=${encodeURIComponent(`Name: ${d.n}\nEmail: ${d.e}\n\n${d.m}`)}`;}
+ f.addEventListener('submit',async e=>{e.preventDefault();let ok=true,d={};
   Object.keys(rules).forEach(k=>{const i=$('#'+k),m=rules[k](i.value);d[k]=i.value;$(`[data-e=${k}]`).textContent=m;i.setAttribute('aria-invalid',!!m);if(m)ok=false});
   if(!ok){st.textContent='Please fix the highlighted fields.';return}
-  sendMessage(d);st.textContent='Your email app should now open with the message ready. Press send there to deliver it.';});})();
-
+  st.textContent='Sending…';
+  try{if(await sendMessage(d)){st.textContent='Thank you! Your message has been sent.';f.reset();}else throw new Error('failed')}
+  catch(err){st.textContent='Could not send automatically. Opening your email app instead…';mailtoFallback(d)}});})();
 /* ============ Background particles ============ */
 (function(){const cv=$('#bg'),x=cv.getContext('2d');let w,h,P=[];
  function size(){w=cv.width=innerWidth;h=cv.height=innerHeight;const n=Math.min(70,Math.floor(w*h/22000));P=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,v:Math.random()>.5}))}
